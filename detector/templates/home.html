@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phát hiện ngôn ngữ - FastText</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+      textarea {
+        width: 100%;
+        height: 150px;
+        padding: 10px;
+        font-size: 16px;
+      }
+      button {
+        padding: 12px 30px;
+        font-size: 16px;
+        margin-top: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+      .result {
+        margin-top: 20px;
+        font-size: 24px;
+        font-weight: bold;
+        color: #28a745;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Phát hiện ngôn ngữ tự động</h1>
+    <form method="post">
+      {% csrf_token %}
+      <textarea name="text" placeholder="Nhập văn bản bất kỳ ở đây..." required>
+{{ request.POST.text }}</textarea
+      ><br />
+      <button type="submit">Detect Ngôn Ngữ</button>
+    </form>
+
+    {% if result %}
+    <div class="result">→ {{ result }}</div>
+    {% endif %}
+  </body>
+</html>
